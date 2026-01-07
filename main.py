@@ -12,15 +12,24 @@ Here are some relevant reviews: {reviews}
 Here is the question to answer: {question}
 """
 prompt = ChatPromptTemplate.from_template(template)
-chain = prompt | model
+chain = prompt | model #compose these components into a chain
 
 while True:
     print("\n\n-------------------------------")
     question = input("Ask your question (q to quit): ")
-    print("\n\n")
+    print("\n\n-------------------------------")
     if question == "q":
         break
-    
-    reviews = retriever.invoke(question)
-    result = chain.invoke({"reviews": reviews, "question": question})
+
+    result = chain.invoke({'reviews':[], "question":question})
     print(result)
+
+# while True:
+#     print("\n\n-------------------------------")
+#     question = input("Ask your question (q to quit): ")
+#     print("\n\n")
+#     if question == "q":
+#         break
+    
+#     reviews = retriever.invoke(question)
+#     result = chain.invoke({"reviews": reviews, "question": question}) #Run this chain / model / prompt one time with the given input and return the result.

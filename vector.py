@@ -1,7 +1,7 @@
-from langchain_ollama import OllamaEmbeddings
-from langchain_chroma import Chroma
+from langchain_ollama import OllamaEmbeddings #Converts text into numerical vector
+from langchain_chroma import Chroma #A vector database used to store and search embeddings.
 from langchain_core.documents import Document
-import os
+import os #Used to check if a directory already exists.
 import pandas as pd
 
 df = pd.read_csv("realistic_restaurant_reviews.csv")
