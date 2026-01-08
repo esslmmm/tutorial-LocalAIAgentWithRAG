@@ -14,15 +14,16 @@ Here is the question to answer: {question}
 prompt = ChatPromptTemplate.from_template(template)
 chain = prompt | model #compose these components into a chain
 
+print("-------------------------------\n")
+print("Ask your question (q to quit)")
 while True:
-    print("\n\n-------------------------------")
-    question = input("Ask your question (q to quit): ")
-    print("\n\n-------------------------------")
+    question = input("your response : ")
+    print("\n-------------------------------\n")
     if question == "q":
         break
 
     result = chain.invoke({'reviews':[], "question":question})
-    print(result)
+    print(result,'\n')
 
 # while True:
 #     print("\n\n-------------------------------")

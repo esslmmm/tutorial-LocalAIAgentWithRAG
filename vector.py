@@ -22,11 +22,12 @@ if add_documents:
         )
         ids.append(str(i))
         documents.append(document)
-        
+
+#create database and location for storing and searching
 vector_store = Chroma(
     collection_name="restaurant_reviews",
-    persist_directory=db_location,
-    embedding_function=embeddings
+    persist_directory=db_location, #location to store database
+    embedding_function=embeddings #Converts text into numerical vector
 )
 
 if add_documents:
